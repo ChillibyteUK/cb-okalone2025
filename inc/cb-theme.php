@@ -301,6 +301,41 @@ function cb_disable_aos_on_thank_you_pages($block_content)
 }
 add_filter('render_block', 'cb_disable_aos_on_thank_you_pages');
 
+/**
+ * Whether the current page should show the logo-only header (no navigation).
+ *
+ * Set per page with the "Hide navigation" switch in the Page Options box (ACF field
+ * hide_navigation, acf-json/group_cb_page_options.json). Used for ad landing pages, where the
+ * client wants visitors kept on the page. header.php reads this to leave out the menu, the
+ * dropdowns, Login / Get a quote and the mobile burger; the footer is not affected.
+ *
+ * @return bool
+ */
+function cb_hide_navigation()
+{
+    if (!is_page() || !function_exists('get_field')) {
+        return false;
+    }
+
+    return (bool) get_field('hide_navigation', get_queried_object_id());
+}
+
+/**
+ * Add a body class on pages with the navigation hidden, as a hook for any page-level styling.
+ *
+ * @param string[] $classes Body classes.
+ * @return string[]
+ */
+function cb_hide_navigation_body_class($classes)
+{
+    if (cb_hide_navigation()) {
+        $classes[] = 'nav-hidden';
+    }
+
+    return $classes;
+}
+add_filter('body_class', 'cb_hide_navigation_body_class');
+
 // stupid blog layout
 function modify_blog_posts_per_page($query) {
     if ($query->is_main_query() && $query->is_home() && !is_admin()) {

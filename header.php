@@ -176,18 +176,26 @@ defined('ABSPATH') || exit;
     // JavaScript is off, and then the consent banner can't run either, so it would track
     // visitors who have had no chance to consent (PECR).
     ?>
+    <?php
+    // Pages with "Hide navigation" ticked (Page Options, ad landing pages) get the logo only:
+    // no menu, no dropdowns, no Login / Get a quote, no mobile burger. The footer is unaffected.
+    $cb_hide_nav = cb_hide_navigation();
+    ?>
     <div class="site" id="page">
-        <header>
+        <header<?= $cb_hide_nav ? ' class="header--logo-only"' : '' ?>>
             <nav>
                 <div class="container-xl">
                     <div class="navbar">
+                        <?php if (!$cb_hide_nav) : ?>
                         <div class="burger-menu" id="burger-menu">
                             <span></span>
                             <span></span>
                             <span></span>
                             <span></span>
                         </div>
-                        <a href="/" class="logo"><img src="<?= get_stylesheet_directory_uri() ?>/img/oka-logo.svg"></a>
+                        <?php endif; ?>
+                        <a href="/" class="logo"><img src="<?= get_stylesheet_directory_uri() ?>/img/oka-logo.svg" alt="OK Alone"></a>
+                        <?php if (!$cb_hide_nav) : ?>
                         <div class="navItems" id="navItems">
                             <a class="toggle" aria-controls="dropdownSolutions" data-href="/solutions/">Solutions</a>
                             <a class="toggle" aria-controls="dropdownSectors" data-href="/sectors/">Sectors</a>
@@ -200,7 +208,9 @@ defined('ABSPATH') || exit;
                                 <a href="/pricing/" class="button button-yellow mb-2"><span>Get a quote</span></a>
                             </div>
                         </div>
+                        <?php endif; ?>
                     </div>
+                    <?php if (!$cb_hide_nav) : ?>
                     <div class="navMenus" id="navMenus">
                         <div id="dropdownSolutions" class="dropdownMenu">
                             <ul class="left">
@@ -465,6 +475,7 @@ defined('ABSPATH') || exit;
                             </ul>
                         </div>
                     </div>
+                    <?php endif; ?>
                 </div>
             </nav>
         </header>
