@@ -696,6 +696,27 @@ header {
         }
       }
     }
+    // Logo-only header for ad landing pages ("Hide navigation" in Page Options, see header.php).
+    // A solid dark bar with the white-out logo, matching the landing page header on
+    // peoplesafe.co.uk (#343431 there; --col-greyish is the same colour to within one digit).
+    &.header--logo-only {
+      // The bar has its own background, so the white backdrop that fades in on scroll isn't needed.
+      &::before {
+        content: none;
+      }
+      nav {
+        padding-block: 0.25rem;
+        background-color: var(--col-greyish);
+        .navbar .logo {
+          width: 160px;
+          padding-bottom: 0;
+          img {
+            display: block;
+            width: 100%;
+          }
+        }
+      }
+    }
     #burger-menu {
       width: 30px;
       height: 30px;

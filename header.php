@@ -194,7 +194,8 @@ defined('ABSPATH') || exit;
                             <span></span>
                         </div>
                         <?php endif; ?>
-                        <a href="/" class="logo"><img src="<?= get_stylesheet_directory_uri() ?>/img/oka-logo.svg" alt="OK Alone"></a>
+                        <?php // The logo-only header is a dark bar, so it uses the white-out logo. ?>
+                        <a href="/" class="logo"><img src="<?= get_stylesheet_directory_uri() ?>/img/<?= $cb_hide_nav ? 'oka-logo--wo.svg' : 'oka-logo.svg' ?>" alt="OK Alone"></a>
                         <?php if (!$cb_hide_nav) : ?>
                         <div class="navItems" id="navItems">
                             <a class="toggle" aria-controls="dropdownSolutions" data-href="/solutions/">Solutions</a>

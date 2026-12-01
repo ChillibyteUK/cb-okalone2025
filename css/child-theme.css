@@ -21779,6 +21779,21 @@ header nav #dropdownKnowledge .knowledge-link:hover {
     display: none !important;
   }
 }
+header.header--logo-only::before {
+  content: none;
+}
+header.header--logo-only nav {
+  padding-block: 0.25rem;
+  background-color: var(--col-greyish);
+}
+header.header--logo-only nav .navbar .logo {
+  width: 160px;
+  padding-bottom: 0;
+}
+header.header--logo-only nav .navbar .logo img {
+  display: block;
+  width: 100%;
+}
 header #burger-menu {
   width: 30px;
   height: 30px;
